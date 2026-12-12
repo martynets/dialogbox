@@ -40,6 +40,7 @@ To compile the application from the source code the following packages must also
 - make
 - libqt4-dev (only if compiling for QT 4.8 library)
 - qtbase5-dev (only if compiling for QT 5 library)
+- qt6-base-dev (only if compiling for QT 6 library)
 
 #### Downloading
 The latest released version of the `dialogbox` application can be checked by the link below:
@@ -63,12 +64,24 @@ For QT5, you need to run instead:
 ```
 qmake -qt=qt5 -makefile
 ```
+For QT6, you need to run instead (assuming you have already installed qmake6):
+```
+qmake6 -makefile
+```
+or, you firstly make qtchooser aware of the qmake6 installation by running:
+```
+qtchooser -install qt6 $(which qmake6)
+```
+then you use the qmake command simialr to above to generate the desired Makefile, by running:
+```
+qmake -qt=qt6 -makefile
+```
 To compile and install the application, issue the following commands from the source directory:
 ```
 make
 make install
 ```
-> Note: the application is installed in `/usr/bin` directory and thus the last one command requires root privileges
+> Note: the application is installed in `/usr/local/bin` directory and thus the last one command requires root privileges
 
 To uninstall the application issue the following command from the same directory (the same note is applicable here):
 ```
