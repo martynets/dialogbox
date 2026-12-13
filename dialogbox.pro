@@ -20,8 +20,14 @@ SOURCES += dialogbox.cc \
            dialog_private.cc
 
 # install recipe options
-target.path = /usr/bin
+#target.path = /usr/bin
+target.path = /usr/local/bin
 INSTALLS += target
 
 # Added C/C++ compiler options
-QMAKE_CXXFLAGS += --std=c++11
+lessThan(QT_MAJOR_VERSION, 6) {
+    QMAKE_CXXFLAGS += --std=c++11
+}
+equals(QT_MAJOR_VERSION, 6) {
+    QMAKE_CXXFLAGS += --std=c++17
+}
