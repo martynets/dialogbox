@@ -1,4 +1,4 @@
-Copyright (C) 2015, 2016 Andriy Martynets [andy.martynets@gmail.com](mailto:andy.martynets@gmail.com)<br>
+Copyright (C) 2015 Andriy Martynets [andy.martynets@gmail.com](mailto:andy.martynets@gmail.com)<br>
 See end of this file for [license conditions](#license).
 
 -------------------------------------------------------------------------------
@@ -33,9 +33,10 @@ The main purpose of this application is to provide GUI functionality to shell sc
 This is a Qt application and it introduces all the power of Qt to shell scripts from command buttons through stylesheets and animations.
 
 #### Software Requirements
-This application is designed using Qt libraries, and you can select if to compile using the QT 4.8 or Qt 5 library. It must be portable across systems supported by the Qt libraries, but the author tested it in GNU/Linux environment only.
+This application is designed using Qt libraries. You can select the version of the library Qt 4/5/6 to build it with. It is expected to be portable across systems supported by the Qt libraries, but the author tested it in GNU/Linux environment only.
 
 To compile the application from the source code the following packages must also be installed on a GNU/Linux system - build-time dependencies:
+
 - g++
 - qt6-base-dev | qtbase5-dev | libqt4-dev
 - cmake (preferred) | qmake (deprecated)
@@ -56,31 +57,32 @@ https://github.com/martynets/dialogbox.git
 
 #### Installation
 Recommended method is to use cmake, given that qmake is being deprecated by upstream.
+> Note: depending on the installation path the installation command might require privileges. In the below examples `sudo` is used.
 
 ##### Standard Build using cmake & installation into `/usr/bin` (Auto-detects Qt 6 → Qt 5 → Qt 4):
 ```
 cmake -B build -S . -DCMAKE_INSTALL_PREFIX=/usr
 cmake --build build -j$(nproc)
-sudo cmake --install build
+sudo cmake --install build --strip
 ```
 ##### Custom Build using cmake (Forces a Specific Qt Version):
 - To build against qt6:
 ```
 cmake -B build -S . -DQT_VERSION_MAJOR=6 -DCMAKE_INSTALL_PREFIX=/usr
 cmake --build build -j$(nproc)
-sudo cmake --install build
+sudo cmake --install build --strip
 ```
 - To build against qt5:
 ```
 cmake -B build -S . -DQT_VERSION_MAJOR=5 -DCMAKE_INSTALL_PREFIX=/usr
 cmake --build build -j$(nproc)
-sudo cmake --install build
+sudo cmake --install build --strip
 ```
 - To build against qt4:
 ```
 cmake -B build -S . -DQT_VERSION_MAJOR=4 -DCMAKE_INSTALL_PREFIX=/usr
 cmake --build build -j$(nproc)
-sudo cmake --install build
+sudo cmake --install build --strip
 ```
 
 ##### Custom Build using qmake (deprecated) & installation into `/usr/bin`:
@@ -112,10 +114,17 @@ sudo make install
 
 > Note: the application by default installs to `/usr/local/bin` & by using switches `-DCMAKE_INSTALL_PREFIX=/usr` & `PREFIX=/usr` we are instructing it to install into `/usr/bin` (omit these for installing into `/usr/local/bin` )
 
-To uninstall the application issue the following command from the same directory (the same note is applicable here):
+##### To uninstall the application issue the following command:
+
+- `CMake` case:
 ```
-make uninstall
+sudo xargs rm -vf < build/install_manifest.txt
 ```
+- `qmake`/`make` case:
+```
+sudo make uninstall
+```
+
 #### Usage
 The application reads commands on its standard input, builds and modifies the dialog box based on the commands provided, interacts with the end-user and reports the user's actions on the standard output and by the exit status. The dialog box can be either accepted or rejected by the user. This is reflected by the exit status of the application. If the user accepts the dialog box all reportable enabled named widgets are reported to the standard output by pairs `<widget_name>=<value>`, one per line. The same output can also be produced on demand by `query` command.
 
@@ -995,20 +1004,21 @@ You can also use the online bug tracking system in the GitHub `dialogbox` projec
   https://github.com/martynets/dialogbox/issues
 
 There are some known bugs which root cause underlies in private Qt objects:
-- GTK+ style draws text on vertical progress bar in wrong direction;
-- With some fonts listbox keyboard shortcut works but isn't shown underlined: Qt doesn't underline the shortcut mnemonic if buddies are managed by a vertical layout.
+
+- GTK+ style draws text on vertical progress bar in wrong direction
+- With some fonts listbox keyboard shortcut works but isn't shown underlined: Qt doesn't underline the shortcut mnemonic if buddies are managed by a vertical layout
 - Rarely resetting a style sheet (setting it to an empty string) is ignored by the subsystem.
 
 #### Change Log
 |Publication Date|Version|Comments                                 |
 |----------------|-------|-----------------------------------------|
-|                |Current master branch    |Fixed bugs: <br> &bull; race of queued inter-thread signals and/or queued GUI events, set widget attributes; <br> &bull; segmentation on a clear command for listbox widget with selection option enabled; <br> &bull; the first item added to a combobox/dropdown widget with selection option is reported as empty;
+|Dec 16, 2026    |1.1    |Added support for CMake based builds.<br> Added support for Qt5 and Qt6 based builds.<br> Fixed bugs: <br> &bull; Race of queued inter-thread signals and/or queued GUI events, set widget attributes <br> &bull; Segmentation on a clear command for listbox widget with selection option enabled <br> &bull; The first item added to a combobox/dropdown widget with selection option is reported as empty.|
 |Feb 29, 2016    |1.0    |Initial released version                 |
 |Dec 12, 2015    |0.9    |Initial development, non-released version|
 |Nov 28, 2015    |0.8    |Initial development, non-released version|
 
 #### License
-Copyright (C) 2015, 2016 Andriy Martynets [andy.martynets@gmail.com](mailto:andy.martynets@gmail.com)<br>
+Copyright (C) 2015 Andriy Martynets [andy.martynets@gmail.com](mailto:andy.martynets@gmail.com)<br>
 This file is part of `dialogbox`.
 
 `dialogbox` is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 3 of the License, or (at your option) any later version.
