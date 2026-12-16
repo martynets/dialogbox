@@ -19,9 +19,14 @@ SOURCES += dialogbox.cc \
            dialog_slots.cc \
            dialog_private.cc
 
-# install recipe options
-#target.path = /usr/bin
-target.path = /usr/local/bin
+# install recipe options (defaults to /usr/local/bin)
+isEmpty(PREFIX) {
+    PREFIX = $$(PREFIX)
+    isEmpty(PREFIX) {
+        PREFIX = /usr/local
+    }
+}
+target.path = $$PREFIX/bin
 INSTALLS += target
 
 # Added C/C++ compiler options

@@ -55,55 +55,62 @@ The `dialogbox` project is also available via Git access from the GitHub server:
 https://github.com/martynets/dialogbox.git
 
 #### Installation
-Recommended method is to create the makefile with cmake, given that qmake is being deprecated
+Recommended method is to use cmake, given that qmake is being deprecated by upstream.
 
-##### Standard Build using cmake (Auto-detects Qt 6 → Qt 5 → Qt 4):
+##### Standard Build using cmake & installation into `/usr/bin` (Auto-detects Qt 6 → Qt 5 → Qt 4):
 ```
 cmake -B build -S . -DCMAKE_INSTALL_PREFIX=/usr
 cmake --build build -j$(nproc)
 sudo cmake --install build
 ```
 ##### Custom Build using cmake (Forces a Specific Qt Version):
-- To build against qt6
+- To build against qt6:
 ```
 cmake -B build -S . -DQT_VERSION_MAJOR=6 -DCMAKE_INSTALL_PREFIX=/usr
 cmake --build build -j$(nproc)
 sudo cmake --install build
 ```
-- To build against qt5
+- To build against qt5:
 ```
 cmake -B build -S . -DQT_VERSION_MAJOR=5 -DCMAKE_INSTALL_PREFIX=/usr
 cmake --build build -j$(nproc)
 sudo cmake --install build
 ```
-- To build against qt4
+- To build against qt4:
 ```
 cmake -B build -S . -DQT_VERSION_MAJOR=4 -DCMAKE_INSTALL_PREFIX=/usr
 cmake --build build -j$(nproc)
 sudo cmake --install build
 ```
 
-##### Custom Build using qmake (deprecated):
-- To build against qt6
+##### Custom Build using qmake (deprecated) & installation into `/usr/bin`:
+- To build against qt6:
 ```
-qmake6 -makefile
+PREFIX=/usr qmake6 -makefile
 make
-make install
+sudo make install
 ```
-- To build against qt5
+or by using `qtchooser`:
 ```
-qmake -qt=qt5 -makefile
+qtchooser -install qt6 $(which qmake6)
+PREFIX=/usr qmake -qt=qt6 -makefile
 make
-make install
+sudo make install
 ```
-- To build against qt4
+- To build against qt5:
 ```
-qmake -qt=qt4 -makefile
+PREFIX=/usr qmake -qt=qt5 -makefile
 make
-make install
+sudo make install
+```
+- To build against qt4:
+```
+PREFIX=/usr qmake -qt=qt4 -makefile
+make
+sudo make install
 ```
 
-> Note: the application is installed in `/usr/bin` directory and thus the last one command requires root privileges
+> Note: the application by default installs to `/usr/local/bin` & by using switches `-DCMAKE_INSTALL_PREFIX=/usr` & `PREFIX=/usr` we are instructing it to install into `/usr/bin` (omit these for installing into `/usr/local/bin` )
 
 To uninstall the application issue the following command from the same directory (the same note is applicable here):
 ```
