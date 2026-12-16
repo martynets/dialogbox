@@ -37,10 +37,9 @@ This application is designed using Qt libraries, and you can select if to compil
 
 To compile the application from the source code the following packages must also be installed on a GNU/Linux system - build-time dependencies:
 - g++
+- qt6-base-dev | qtbase5-dev | libqt4-dev
+- cmake (preferred) | qmake (deprecated)
 - make
-- libqt4-dev (only if compiling for QT 4.8 library)
-- qtbase5-dev (only if compiling for QT 5 library)
-- qt6-base-dev (only if compiling for QT 6 library)
 
 #### Downloading
 The latest released version of the `dialogbox` application can be checked by the link below:
@@ -56,32 +55,62 @@ The `dialogbox` project is also available via Git access from the GitHub server:
 https://github.com/martynets/dialogbox.git
 
 #### Installation
-First, before compiling, create the makefile with qmake. For QT 4, run from the source directory:
+Recommended method is to use cmake, given that qmake is being deprecated by upstream.
+
+##### Standard Build using cmake & installation into `/usr/bin` (Auto-detects Qt 6 → Qt 5 → Qt 4):
 ```
-qmake -qt=qt4 -makefile
+cmake -B build -S . -DCMAKE_INSTALL_PREFIX=/usr
+cmake --build build -j$(nproc)
+sudo cmake --install build
 ```
-For QT5, you need to run instead:
+##### Custom Build using cmake (Forces a Specific Qt Version):
+- To build against qt6:
 ```
-qmake -qt=qt5 -makefile
+cmake -B build -S . -DQT_VERSION_MAJOR=6 -DCMAKE_INSTALL_PREFIX=/usr
+cmake --build build -j$(nproc)
+sudo cmake --install build
 ```
-For QT6, you need to run instead (assuming you have already installed qmake6):
+- To build against qt5:
 ```
-qmake6 -makefile
+cmake -B build -S . -DQT_VERSION_MAJOR=5 -DCMAKE_INSTALL_PREFIX=/usr
+cmake --build build -j$(nproc)
+sudo cmake --install build
 ```
-or, you firstly make qtchooser aware of the qmake6 installation by running:
+- To build against qt4:
+```
+cmake -B build -S . -DQT_VERSION_MAJOR=4 -DCMAKE_INSTALL_PREFIX=/usr
+cmake --build build -j$(nproc)
+sudo cmake --install build
+```
+
+##### Custom Build using qmake (deprecated) & installation into `/usr/bin`:
+- To build against qt6:
+```
+PREFIX=/usr qmake6 -makefile
+make
+sudo make install
+```
+or by using `qtchooser`:
 ```
 qtchooser -install qt6 $(which qmake6)
-```
-then you use the qmake command simialr to above to generate the desired Makefile, by running:
-```
-qmake -qt=qt6 -makefile
-```
-To compile and install the application, issue the following commands from the source directory:
-```
+PREFIX=/usr qmake -qt=qt6 -makefile
 make
-make install
+sudo make install
 ```
-> Note: the application is installed in `/usr/local/bin` directory and thus the last one command requires root privileges
+- To build against qt5:
+```
+PREFIX=/usr qmake -qt=qt5 -makefile
+make
+sudo make install
+```
+- To build against qt4:
+```
+PREFIX=/usr qmake -qt=qt4 -makefile
+make
+sudo make install
+```
+
+> Note: the application by default installs to `/usr/local/bin` & by using switches `-DCMAKE_INSTALL_PREFIX=/usr` & `PREFIX=/usr` we are instructing it to install into `/usr/bin` (omit these for installing into `/usr/local/bin` )
 
 To uninstall the application issue the following command from the same directory (the same note is applicable here):
 ```
